@@ -1,0 +1,8 @@
+C:\5TH Sem\Elective(.NET)\Practicals\Practical-9\LinqOperationsDemo\bin\Debug\LinqOperationsDemo.exe.config
+C:\5TH Sem\Elective(.NET)\Practicals\Practical-9\LinqOperationsDemo\bin\Debug\LinqOperationsDemo.exe
+C:\5TH Sem\Elective(.NET)\Practicals\Practical-9\LinqOperationsDemo\bin\Debug\LinqOperationsDemo.pdb
+C:\5TH Sem\Elective(.NET)\Practicals\Practical-9\LinqOperationsDemo\obj\Debug\LinqOperationsDemo.csproj.AssemblyReference.cache
+C:\5TH Sem\Elective(.NET)\Practicals\Practical-9\LinqOperationsDemo\obj\Debug\LinqOperationsDemo.csproj.CoreCompileInputs.cache
+C:\5TH Sem\Elective(.NET)\Practicals\Practical-9\LinqOperationsDemo\obj\Debug\LinqOperationsDemo.exe
+C:\5TH Sem\Elective(.NET)\Practicals\Practical-9\LinqOperationsDemo\obj\Debug\LinqOperationsDemo.pdb
+C:\5TH Sem\Elective(.NET)\Practicals\Practical-9\LinqOperationsDemo\obj\Debug\LinqOperationsDemo.exe.config

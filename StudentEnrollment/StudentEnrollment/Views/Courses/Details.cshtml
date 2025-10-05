@@ -1,0 +1,53 @@
+@model StudentEnrollment.Models.Course
+
+@{
+    ViewBag.Title = "Course Details";
+}
+
+<h2>Course Details</h2>
+
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>@Html.DisplayNameFor(model => model.CourseCode)</dt>
+        <dd>@Html.DisplayFor(model => model.CourseCode)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.CourseName)</dt>
+        <dd>@Html.DisplayFor(model => model.CourseName)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Credits)</dt>
+        <dd>@Html.DisplayFor(model => model.Credits)</dd>
+
+        <dt>Enrolled Students</dt>
+        <dd>
+            @if (Model.Enrollments != null && Model.Enrollments.Any())
+            {
+                <table class="table table-striped">
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Enrollment Date</th>
+                        <th>Status</th>
+                    </tr>
+                    @foreach (var enrollment in Model.Enrollments)
+                    {
+                        <tr>
+                            <td>@(enrollment.Student.FirstName + " " + enrollment.Student.LastName)</td>
+                            <td>@enrollment.Student.Email</td>
+                            <td>@enrollment.EnrollmentDate.ToShortDateString()</td>
+                            <td>@enrollment.Status</td>
+                        </tr>
+                    }
+                </table>
+            }
+            else
+            {
+                <text>No students enrolled</text>
+            }
+        </dd>
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.CourseId }, new { @class = "btn btn-warning" })
+    @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-default" })
+</p>

@@ -1,0 +1,61 @@
+@model StudentEnrollment.Models.Student
+
+@{
+    ViewBag.Title = "Student Details";
+}
+
+<h2>Student Details</h2>
+
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>@Html.DisplayNameFor(model => model.FirstName)</dt>
+        <dd>@Html.DisplayFor(model => model.FirstName)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.LastName)</dt>
+        <dd>@Html.DisplayFor(model => model.LastName)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Email)</dt>
+        <dd>@Html.DisplayFor(model => model.Email)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Phone)</dt>
+        <dd>@Html.DisplayFor(model => model.Phone)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.EnrollmentYear)</dt>
+        <dd>@Html.DisplayFor(model => model.EnrollmentYear)</dd>
+
+        <dt>Enrolled Courses</dt>
+        <dd>
+            @if (Model.Enrollments != null && Model.Enrollments.Any())
+            {
+                <table class="table table-striped">
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Name</th>
+                        <th>Credits</th>
+                        <th>Enrollment Date</th>
+                        <th>Status</th>
+                    </tr>
+                    @foreach (var enrollment in Model.Enrollments)
+                    {
+                        <tr>
+                            <td>@enrollment.Course.CourseCode</td>
+                            <td>@enrollment.Course.CourseName</td>
+                            <td>@enrollment.Course.Credits</td>
+                            <td>@enrollment.EnrollmentDate.ToShortDateString()</td>
+                            <td>@enrollment.Status</td>
+                        </tr>
+                    }
+                </table>
+            }
+            else
+            {
+                <text>No courses enrolled</text>
+            }
+        </dd>
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.StudentId }, new { @class = "btn btn-warning" })
+    @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-default" })
+</p>
